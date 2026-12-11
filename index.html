@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>어디서 볼까 - 3사 영화관 상영시간표 및 특별관 통합 비교</title>
+  <link rel="stylesheet" href="style.css?v=27">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#mainContent" class="logo-link" id="logoBtn">
+          <img src="logo.jpg" alt="어디서 볼까 로고" class="brand-logo-img">
+          <span class="logo-text">어디서 볼까</span>
+        </a>
+        <nav aria-label="주요 메뉴">
+          <ul class="nav-links">
+            <li><button type="button" class="nav-link active" data-nav="all">홈</button></li>
+            <li><button type="button" class="nav-link" data-nav="exclusive">단독 개봉작</button></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <label for="searchInput" class="sr-only">영화 제목, 특별관, 극장 검색</label>
+          <input type="search" id="searchInput" placeholder="영화 제목, 특별관, 극장 검색">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="container">
+    <section class="hero-section" id="heroBanner" aria-label="추천 상영작 배너">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-eyebrow-wrap">
+            <img src="logo.jpg" alt="" aria-hidden="true" class="eyebrow-logo-img">
+            <p class="hero-eyebrow" id="heroEyebrow">어디서 볼까 PICK <span>— 12.16 개봉 · 3사 특별관 포맷 비교 필수작</span></p>
+          </div>
+          <h1 class="hero-title" id="heroTitle">어벤져스: 둠스데이</h1>
+          <p class="hero-eng" id="heroEng">AVENGERS: DOOMSDAY</p>
+          <div class="hero-meta-row">
+            <span id="heroMeta">2026 · 액션 · 어드벤처 · SF · 2시간 41분</span>
+            <span class="rating-badge" id="heroRating">12+</span>
+            <div class="hero-badges" id="heroBadges"></div>
+          </div>
+          <p class="hero-desc" id="heroDesc">모든 세계를 파멸로 이끌려는 닥터 둠에 맞서 히어로들이 다시 집결한다. IMAX 대신 ScreenX·4DX·광음시네마·Dolby Atmos로 즐기는 압도적 스케일.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-crimson" id="heroCompareBtn">▶ 상영시간표 비교하기</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-visual-box" id="heroVisualBox" aria-hidden="true">
+            <img src="1-1.jpg" alt="" class="hero-visual-img" id="heroVisualImg" onerror="this.style.display='none'">
+            <div class="visual-caption">
+              <span class="visual-sub" id="heroVisualSub">ScreenX · 4DX · 광음시네마 · 광음LED · Dolby Atmos</span>
+              <strong class="visual-title" id="heroVisualTitle">AVENGERS: DOOMSDAY</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-controls">
+        <div class="hero-pagination" aria-live="polite">
+          <span class="page-current" id="heroCurrentNum">01</span>
+          <div class="page-segments" id="heroSegments" aria-hidden="true">
+            <span class="segment active"></span>
+            <span class="segment"></span>
+          </div>
+          <span class="page-total" id="heroTotalNum">02</span>
+        </div>
+        <div class="hero-arrows">
+          <button type="button" class="arrow-btn" id="heroPrevBtn" aria-label="이전 추천 영화">&#8249;</button>
+          <button type="button" class="arrow-btn" id="heroNextBtn" aria-label="다음 추천 영화">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-section" aria-label="상영 포맷 및 단독 개봉 필터">
+      <div class="section-heading">
+        <h2>오늘은 어떤 영화가 끌리세요?</h2>
+        <p>원하는 특별관 포맷과 단독 개봉 조건을 중복 선택해 비교해 보세요.</p>
+      </div>
+      <div class="filter-bar">
+        <div class="pill-group" id="filterPills" role="group" aria-label="필터 다중 선택">
+          <button type="button" class="pill active" data-type="ALL" data-value="ALL" aria-pressed="true">전체</button>
+          <button type="button" class="pill" data-type="EXCLUSIVE" data-value="true" aria-pressed="false">단독 개봉만</button>
+          <button type="button" class="pill" data-type="FORMAT" data-value="IMAX" aria-pressed="false">IMAX</button>
+          <button type="button" class="pill" data-type="FORMAT" data-value="ScreenX" aria-pressed="false">ScreenX</button>
+          <button type="button" class="pill" data-type="FORMAT" data-value="4DX" aria-pressed="false">4DX</button>
+          <button type="button" class="pill" data-type="FORMAT" data-value="광음시네마" aria-pressed="false">광음시네마</button>
+          <button type="button" class="pill" data-type="FORMAT" data-value="Dolby Atmos" aria-pressed="false">Dolby Atmos</button>
+        </div>
+        <button type="button" class="filter-reset-btn" id="resetFilterBtn">
+          <span aria-hidden="true">↺</span> 필터 초기화
+        </button>
+      </div>
+    </section>
+
+    <section class="trending-section" aria-label="상영 영화 목록">
+      <div class="trending-header">
+        <div class="trending-title-wrap">
+          <h2 id="listSectionTitle">지금 많이 찾는 영화</h2>
+          <span class="badge-popular">인기</span>
+        </div>
+        <span class="result-count" id="resultCount" role="status" aria-live="polite">총 9편 검색됨</span>
+      </div>
+      <ul class="movie-grid" id="movieGrid"></ul>
+    </section>
+
+    <section class="promo-banner theme-cgv" id="promoBanner" aria-label="3사 영화관 공식 홈페이지 바로가기">
+      <a href="https://www.cgv.co.kr" target="_blank" rel="noopener noreferrer" class="promo-slide-link" id="promoSlideLink" aria-label="CGV 공식 홈페이지 새 창으로 이동">
+        <div class="promo-left">
+          <p class="promo-eyebrow" id="promoEyebrow">영화는 역시 CGV</p>
+          <h2 id="promoTitle">CGV로 바로가기</h2>
+          <p id="promoDesc">ScreenX·4DX·IMAX 예매와 전체 상영 일정을 CGV 공식 홈에서 바로 확인하세요.</p>
+          <span class="promo-link">홈페이지 바로가기 <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <div class="promo-right">
+          <div class="promo-logo-wrap logo-style-cgv" id="promoLogoWrap">
+            <img src="l1.png" alt="CGV 로고" class="promo-visual-img" id="promoVisualImg">
+          </div>
+        </div>
+      </a>
+
+      <button type="button" class="promo-nav-arrow prev" id="promoPrevBtn" aria-label="이전 영화관 배너">&#8249;</button>
+      <button type="button" class="promo-nav-arrow next" id="promoNextBtn" aria-label="다음 영화관 배너">&#8250;</button>
+
+      <div class="promo-dots" role="group" aria-label="영화관 배너 선택">
+        <button type="button" class="promo-seg-btn active" data-slide="0" aria-label="1번 배너 CGV 보기" aria-pressed="true"></button>
+        <button type="button" class="promo-seg-btn" data-slide="1" aria-label="2번 배너 롯데시네마 보기" aria-pressed="false"></button>
+        <button type="button" class="promo-seg-btn" data-slide="2" aria-label="3번 배너 메가박스 보기" aria-pressed="false"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">어디서 볼까</span>
+        <span class="footer-copy">당신의 다음 장면을 찾아서 · CGV · 롯데시네마 · 메가박스 통합 비교</span>
+      </div>
+      <ul class="footer-right">
+        <li>서비스 소개</li>
+        <li>이용약관</li>
+        <li>개인정보처리방침</li>
+        <li>© 2026 어디서 볼까</li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 class="modal-title" id="modalTitle">영화 제목</h2>
+          <p class="modal-meta" id="modalMeta">장르 · 러닝타임</p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="상영시간표 창 닫기">&times;</button>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-exclusive-box" id="modalExclusiveBox" hidden>
+        <span class="exclusive-brand-pill" id="exclusiveBrandPill">단독 개봉작</span>
+        <h3 class="exclusive-box-title" id="exclusiveBoxTitle">단독 상영 페이지에서 바로 예매하세요</h3>
+        <p class="exclusive-box-sub" id="exclusiveBoxSub">공식 단독 개봉관 페이지에서 상영 극장과 시간표를 확인할 수 있습니다.</p>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-crimson exclusive-link-btn" id="exclusiveBookingLink">
+          단독 예매 페이지로 이동 <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div class="modal-date-tabs" id="modalDateTabs" role="group" aria-label="상영 날짜 선택">
+        <button type="button" class="date-tab-btn active" data-date="2026-12-16" aria-pressed="true">12.16 (수)</button>
+        <button type="button" class="date-tab-btn" data-date="2026-12-17" aria-pressed="false">12.17 (목)</button>
+        <button type="button" class="date-tab-btn" data-date="2026-12-18" aria-pressed="false">12.18 (금)</button>
+        <button type="button" class="date-tab-btn" data-date="2026-12-19" aria-pressed="false">12.19 (토)</button>
+        <button type="button" class="date-tab-btn" data-date="2026-12-20" aria-pressed="false">12.20 (일)</button>
+      </div>
+      <div class="modal-brand-tabs" id="modalBrandTabs" role="group" aria-label="영화관 브랜드별 상영시간표">
+        <button type="button" class="tab-btn active" data-brand="ALL" aria-pressed="true">전체 극장</button>
+        <button type="button" class="tab-btn" data-brand="CGV" aria-pressed="false">CGV</button>
+        <button type="button" class="tab-btn" data-brand="롯데시네마" aria-pressed="false">롯데시네마</button>
+        <button type="button" class="tab-btn" data-brand="메가박스" aria-pressed="false">메가박스</button>
+      </div>
+      <div class="modal-format-subtabs" id="modalFormatSubtabs" role="group" aria-label="선택한 영화관 특별관 카테고리" hidden></div>
+      <ul class="modal-schedules" id="modalScheduleList"></ul>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="copyToast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon" aria-hidden="true">✓</span>
+    <span class="toast-text" id="copyToastText"></span>
+  </div>
+
+  <script src="script.js?v=27" defer></script>
+</body>
+</html>
