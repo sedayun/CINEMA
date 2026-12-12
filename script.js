@@ -224,7 +224,7 @@ const moviesData = [
     title: "룩백",
     engTitle: "LOOK BACK",
     year: "2026",
-    genre: "애니메이션 · 드라마",
+    genre: "드라마",
     runtime: "1시간 40분",
     rating: "ALL",
     poster: "3-1.jpg",
