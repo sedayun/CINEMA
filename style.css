@@ -806,6 +806,7 @@ body {
   font-size: 0.9rem;
   color: #d4d4d8;
   margin-top: 8px;
+  min-height: 2.8em;
 }
 
 .promo-link {
@@ -858,13 +859,10 @@ body {
 
 .promo-logo-wrap.logo-style-cgv {
   background-color: #ffffff;
-  padding: 12px;
+  padding: 0;
 }
 
-.promo-logo-wrap.logo-style-cgv .promo-visual-img {
-  object-fit: contain;
-}
-
+.promo-logo-wrap.logo-style-cgv .promo-visual-img,
 .promo-logo-wrap.logo-style-lotte .promo-visual-img,
 .promo-logo-wrap.logo-style-mega .promo-visual-img {
   object-fit: cover;
