@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>어디서 볼까 - 3사 영화관 상영시간표 및 특별관 통합 비교</title>
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
   <header class="navbar">
     <div class="container nav-inner">
       <div class="nav-left">
@@ -16,7 +18,7 @@
         </a>
         <nav aria-label="주요 메뉴">
           <ul class="nav-links">
-            <li><button type="button" class="nav-link active" data-nav="all">홈</button></li>
+            <li><button type="button" class="nav-link active" data-nav="all" aria-current="page">홈</button></li>
             <li><button type="button" class="nav-link" data-nav="exclusive">단독 개봉작</button></li>
           </ul>
         </nav>
@@ -34,7 +36,7 @@
     </div>
   </header>
 
-  <main id="mainContent" class="container">
+  <main id="mainContent" class="container" tabindex="-1">
     <section class="hero-section" id="heroBanner" aria-label="추천 상영작 배너">
       <div class="hero-grid">
         <div class="hero-left">
@@ -43,10 +45,10 @@
             <p class="hero-eyebrow" id="heroEyebrow">어디서 볼까 PICK <span>— 12.16 개봉 · 3사 특별관 포맷 비교 필수작</span></p>
           </div>
           <h1 class="hero-title" id="heroTitle">어벤져스: 둠스데이</h1>
-          <p class="hero-eng" id="heroEng">AVENGERS: DOOMSDAY</p>
+          <p class="hero-eng" id="heroEng" lang="en">AVENGERS: DOOMSDAY</p>
           <div class="hero-meta-row">
             <span id="heroMeta">2026 · 액션 · 어드벤처 · SF · 2시간 41분</span>
-            <span class="rating-badge" id="heroRating">12+</span>
+            <span class="rating-badge" id="heroRating" aria-label="12세 이상 관람가">12+</span>
             <div class="hero-badges" id="heroBadges"></div>
           </div>
           <p class="hero-desc" id="heroDesc">모든 세계의 파멸을 꾀하는 닥터 둠의 위협 속에 멀티버스의 균열이 걷잡을 수 없이 커진다. 흩어졌던 어벤져스와 새로운 영웅들이 우주의 운명을 걸고 최후의 결전에 나선다.</p>
@@ -59,7 +61,7 @@
           <div class="hero-visual-box" id="heroVisualBox" aria-hidden="true">
             <img src="1-1.jpg" alt="" class="hero-visual-img" id="heroVisualImg" onerror="this.style.display='none'">
             <div class="visual-caption">
-              <span class="visual-sub" id="heroVisualSub">ScreenX · 4DX · 광음시네마 · 광음LED · Dolby Atmos</span>
+              <span class="visual-sub" id="heroVisualSub">ScreenX · 4DX · 광음시네마 · Dolby Atmos</span>
               <strong class="visual-title" id="heroVisualTitle">AVENGERS: DOOMSDAY</strong>
             </div>
           </div>
@@ -124,7 +126,7 @@
         </div>
         <div class="promo-right">
           <div class="promo-logo-wrap logo-style-cgv" id="promoLogoWrap">
-            <img src="l1.png" alt="CGV 로고" class="promo-visual-img" id="promoVisualImg">
+            <img src="l1.png" alt="CGV 공식 로고" class="promo-visual-img" id="promoVisualImg">
           </div>
         </div>
       </a>
@@ -132,10 +134,16 @@
       <button type="button" class="promo-nav-arrow prev" id="promoPrevBtn" aria-label="이전 영화관 배너">&#8249;</button>
       <button type="button" class="promo-nav-arrow next" id="promoNextBtn" aria-label="다음 영화관 배너">&#8250;</button>
 
-      <div class="promo-dots" role="group" aria-label="영화관 배너 선택">
-        <button type="button" class="promo-seg-btn active" data-slide="0" aria-label="1번 배너 CGV 보기" aria-pressed="true"></button>
-        <button type="button" class="promo-seg-btn" data-slide="1" aria-label="2번 배너 롯데시네마 보기" aria-pressed="false"></button>
-        <button type="button" class="promo-seg-btn" data-slide="2" aria-label="3번 배너 메가박스 보기" aria-pressed="false"></button>
+      <div class="promo-controls-bar">
+        <div class="promo-dots" role="group" aria-label="영화관 배너 선택">
+          <button type="button" class="promo-seg-btn active" data-slide="0" aria-label="1번 배너 CGV 보기" aria-pressed="true"></button>
+          <button type="button" class="promo-seg-btn" data-slide="1" aria-label="2번 배너 롯데시네마 보기" aria-pressed="false"></button>
+          <button type="button" class="promo-seg-btn" data-slide="2" aria-label="3번 배너 메가박스 보기" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="promo-pause-btn" id="promoPauseBtn" aria-label="배너 자동 전환 일시정지" aria-pressed="false">
+          <span aria-hidden="true" id="promoPauseIcon">❚❚</span>
+          <span class="sr-only" id="promoPauseLabel">일시정지</span>
+        </button>
       </div>
     </section>
   </main>
@@ -147,10 +155,10 @@
         <span class="footer-copy">당신의 다음 장면을 찾아서 · CGV · 롯데시네마 · 메가박스 통합 비교</span>
       </div>
       <ul class="footer-right">
-        <li>서비스 소개</li>
-        <li>이용약관</li>
-        <li>개인정보처리방침</li>
-        <li>© 2026 어디서 볼까</li>
+        <li><a href="#mainContent" class="footer-link">상단으로 이동</a></li>
+        <li><span>이용안내</span></li>
+        <li><span>개인정보처리방침</span></li>
+        <li><span>© 2026 어디서 볼까</span></li>
       </ul>
     </div>
   </footer>
@@ -199,6 +207,6 @@
     <span class="toast-text" id="copyToastText"></span>
   </div>
 
-  <script src="script.js?v=29" defer></script>
+  <script src="script.js?v=30" defer></script>
 </body>
 </html>
