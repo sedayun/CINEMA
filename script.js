@@ -63,7 +63,7 @@ const moviesData = [
     desc: "모든 세계의 파멸을 꾀하는 닥터 둠의 위협 속에 멀티버스의 균열이 걷잡을 수 없이 커진다. 흩어졌던 어벤져스와 새로운 영웅들이 우주의 운명을 걸고 최후의 결전에 나선다.",
     isExclusive: false,
     exclusiveBrand: null,
-    formats: ["ScreenX", "4DX", "광음시네마", "광음LED", "Dolby Atmos"],
+    formats: ["ScreenX", "4DX", "광음시네마", "Dolby Atmos"],
     schedules: [
       { date: "2026-12-16", brand: "CGV", theater: "CGV 서면", format: "ScreenX", times: ["10:10", "13:15", "16:20", "19:25", "22:30"] },
       { date: "2026-12-16", brand: "CGV", theater: "CGV 서면", format: "4DX", times: ["11:00", "17:10", "20:15"] },
@@ -287,7 +287,7 @@ const cinemaSlidesData = [
     desc: "ScreenX·4DX·IMAX 예매와 전체 상영 일정을 CGV 공식 홈에서 바로 확인하세요.",
     url: "https://www.cgv.co.kr",
     image: "l1.png",
-    alt: "CGV 로고",
+    alt: "CGV 공식 로고",
     logoStyle: "logo-style-cgv",
     theme: "theme-cgv"
   },
@@ -299,7 +299,7 @@ const cinemaSlidesData = [
     desc: "광음시네마·Dolby Atmos 상영 정보와 단독 개봉작을 롯데시네마 공식 홈에서 만나보세요.",
     url: "https://www.lottecinema.co.kr",
     image: "l2.png",
-    alt: "롯데시네마 로고",
+    alt: "롯데시네마 공식 로고",
     logoStyle: "logo-style-lotte",
     theme: "theme-lotte"
   },
@@ -311,7 +311,7 @@ const cinemaSlidesData = [
     desc: "Dolby Atmos 특별관과 MEGAONLY 단독 개봉작 일정을 메가박스 공식 홈에서 바로 확인하세요.",
     url: "https://www.megabox.co.kr",
     image: "l3.png",
-    alt: "메가박스 로고",
+    alt: "메가박스 공식 로고",
     logoStyle: "logo-style-mega",
     theme: "theme-mega"
   }
@@ -324,12 +324,19 @@ function getBrandClassSuffix(brand) {
   return "";
 }
 
+function getRatingAriaLabel(rating) {
+  if (rating === "ALL") return "전체 관람가";
+  if (rating === "19+") return "청소년 관람불가";
+  return `${rating.replace("+", "")}세 이상 관람가`;
+}
+
 function initApp() {
   const heroMovies = moviesData.filter(movie => !movie.isExclusive);
 
   let heroIndex = 0;
   let promoIndex = 0;
   let promoTimer = null;
+  let isPromoPausedByUser = false;
   let toastTimer = null;
   let isExclusiveFilter = false;
   let selectedFormats = [];
@@ -375,6 +382,9 @@ function initApp() {
   const promoSegBtns = document.querySelectorAll(".promo-seg-btn");
   const promoPrevBtn = document.getElementById("promoPrevBtn");
   const promoNextBtn = document.getElementById("promoNextBtn");
+  const promoPauseBtn = document.getElementById("promoPauseBtn");
+  const promoPauseIcon = document.getElementById("promoPauseIcon");
+  const promoPauseLabel = document.getElementById("promoPauseLabel");
 
   const compareModal = document.getElementById("compareModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
@@ -397,6 +407,19 @@ function initApp() {
   const copyToast = document.getElementById("copyToast");
   const copyToastText = document.getElementById("copyToastText");
 
+  function syncNavLinksState() {
+    const activeNavKey = isExclusiveFilter && selectedFormats.length === 0 ? "exclusive" : "all";
+    navLinks.forEach(link => {
+      const isMatch = link.dataset.nav === activeNavKey;
+      link.classList.toggle("active", isMatch);
+      if (isMatch) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
   function copySessionInfoAndNotify(copyText, displayMessage) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(copyText).catch(() => {});
@@ -418,7 +441,10 @@ function initApp() {
     if (heroTitle) heroTitle.textContent = movie.title;
     if (heroEng) heroEng.textContent = movie.engTitle;
     if (heroMeta) heroMeta.textContent = `${movie.year} · ${movie.genre} · ${movie.runtime}`;
-    if (heroRating) heroRating.textContent = movie.rating;
+    if (heroRating) {
+      heroRating.textContent = movie.rating;
+      heroRating.setAttribute("aria-label", getRatingAriaLabel(movie.rating));
+    }
     if (heroDesc) heroDesc.textContent = movie.desc;
 
     if (heroBadges) {
@@ -472,6 +498,7 @@ function initApp() {
   }
 
   function startPromoAutoSlide() {
+    if (isPromoPausedByUser) return;
     stopPromoAutoSlide();
     promoTimer = setInterval(() => {
       promoIndex = (promoIndex + 1) % cinemaSlidesData.length;
@@ -561,17 +588,17 @@ function initApp() {
       card.className = "movie-card";
 
       card.innerHTML = `
-        <div class="poster-box ${movie.artClass}" tabindex="0" role="button" aria-label="${movie.title} 상세 정보 보기">
-          <img src="${movie.poster}" alt="${movie.title} 포스터" class="poster-img" onerror="this.style.display='none'">
+        <div class="poster-box ${movie.artClass}" tabindex="0" role="button" aria-label="${movie.title} 상영시간표 상세 보기">
+          <img src="${movie.poster}" alt="${movie.title} 공식 포스터" class="poster-img" onerror="this.style.display='none'">
           <div class="poster-top">
             <div class="poster-tags">${tagsHtml.join("")}</div>
           </div>
-          <div class="poster-eng-title">${movie.engTitle}</div>
+          <div class="poster-eng-title" aria-hidden="true">${movie.engTitle}</div>
         </div>
         <div class="card-info">
           <h3 class="card-title">${movie.title}</h3>
           <p class="card-meta">${movie.genre} · ${movie.runtime}</p>
-          <ul class="card-brands">
+          <ul class="card-brands" aria-label="상영 영화관">
             ${availableBrands.map(b => {
               const suffix = getBrandClassSuffix(b);
               const chipClass = suffix ? ` chip-${suffix}` : "";
@@ -754,7 +781,7 @@ function initApp() {
         const timesHtml = item.times
           .map(
             time =>
-              `<li class="time-box"><a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="time-box-link" data-theater="${item.theater}" data-format="${item.format}" data-date="${dateStr}" data-time="${time}" aria-label="${item.theater} ${time} 예매 페이지로 이동"><strong>${time}</strong></a></li>`
+              `<li class="time-box"><a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="time-box-link" data-theater="${item.theater}" data-format="${item.format}" data-date="${dateStr}" data-time="${time}" aria-label="${item.theater} ${item.format} ${time} 예매 페이지 새 창으로 이동"><strong>${time}</strong></a></li>`
           )
           .join("");
 
@@ -772,7 +799,7 @@ function initApp() {
                 <span class="format-badge">${item.format}</span>
               </div>
             </div>
-            <ul class="time-grid">${timesHtml}</ul>
+            <ul class="time-grid" aria-label="${item.theater} 상영 시간 목록">${timesHtml}</ul>
           </li>
         `;
       })
@@ -804,7 +831,7 @@ function initApp() {
     if (searchInput) searchInput.value = "";
     if (listSectionTitle) listSectionTitle.textContent = "지금 많이 찾는 영화";
     updateFilterPillsUI();
-    navLinks.forEach(link => link.classList.toggle("active", link.dataset.nav === "all"));
+    syncNavLinksState();
     renderMovies();
   }
 
@@ -848,6 +875,26 @@ function initApp() {
     });
   }
 
+  if (promoPauseBtn) {
+    promoPauseBtn.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      isPromoPausedByUser = !isPromoPausedByUser;
+      promoPauseBtn.setAttribute("aria-pressed", String(isPromoPausedByUser));
+      if (isPromoPausedByUser) {
+        stopPromoAutoSlide();
+        promoPauseBtn.setAttribute("aria-label", "배너 자동 전환 재생");
+        if (promoPauseIcon) promoPauseIcon.textContent = "▶";
+        if (promoPauseLabel) promoPauseLabel.textContent = "재생";
+      } else {
+        promoPauseBtn.setAttribute("aria-label", "배너 자동 전환 일시정지");
+        if (promoPauseIcon) promoPauseIcon.textContent = "❚❚";
+        if (promoPauseLabel) promoPauseLabel.textContent = "일시정지";
+        startPromoAutoSlide();
+      }
+    });
+  }
+
   promoSegBtns.forEach(btn => {
     btn.addEventListener("click", e => {
       e.preventDefault();
@@ -883,8 +930,11 @@ function initApp() {
         }
       }
 
-      if (listSectionTitle) listSectionTitle.textContent = "지금 많이 찾는 영화";
+      if (listSectionTitle) {
+        listSectionTitle.textContent = isExclusiveFilter && selectedFormats.length === 0 ? "3사 단독 개봉작" : "지금 많이 찾는 영화";
+      }
       updateFilterPillsUI();
+      syncNavLinksState();
       renderMovies();
     });
   });
@@ -902,9 +952,6 @@ function initApp() {
 
   navLinks.forEach(link => {
     link.addEventListener("click", () => {
-      navLinks.forEach(l => l.classList.remove("active"));
-      link.classList.add("active");
-
       const navType = link.dataset.nav;
       if (navType === "all") {
         resetAllFilters();
@@ -913,6 +960,7 @@ function initApp() {
         selectedFormats = [];
         if (listSectionTitle) listSectionTitle.textContent = "3사 단독 개봉작";
         updateFilterPillsUI();
+        syncNavLinksState();
         renderMovies();
       }
     });
@@ -965,7 +1013,12 @@ function initApp() {
     }
 
     if (e.key === "Tab") {
-      const focusable = compareModal.querySelectorAll("button, a[href], input, [tabindex='0']");
+      const focusable = Array.from(
+        compareModal.querySelectorAll("button, a[href], input, [tabindex='0']")
+      ).filter(el => el.offsetParent !== null && !el.disabled);
+
+      if (focusable.length === 0) return;
+
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
 
