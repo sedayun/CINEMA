@@ -480,6 +480,14 @@ body {
   font-weight: 700;
 }
 
+.pill.active::before,
+.date-tab-btn.active::before,
+.tab-btn.active::before,
+.format-subtab-btn.active::before {
+  content: "✓ ";
+  font-weight: 800;
+}
+
 .filter-reset-btn {
   background-color: var(--bg-surface);
   color: var(--text-primary);
