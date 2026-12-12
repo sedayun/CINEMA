@@ -499,6 +499,7 @@ function initApp() {
 
   function startPromoAutoSlide() {
     if (isPromoPausedByUser) return;
+    if (promoBanner && promoBanner.contains(document.activeElement)) return;
     stopPromoAutoSlide();
     promoTimer = setInterval(() => {
       promoIndex = (promoIndex + 1) % cinemaSlidesData.length;
