@@ -559,12 +559,9 @@ function initApp() {
 
       const card = document.createElement("li");
       card.className = "movie-card";
-      card.tabIndex = 0;
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-label", `${movie.title} 상세 정보 보기`);
 
       card.innerHTML = `
-        <div class="poster-box ${movie.artClass}">
+        <div class="poster-box ${movie.artClass}" tabindex="0" role="button" aria-label="${movie.title} 상세 정보 보기">
           <img src="${movie.poster}" alt="${movie.title} 포스터" class="poster-img" onerror="this.style.display='none'">
           <div class="poster-top">
             <div class="poster-tags">${tagsHtml.join("")}</div>
@@ -584,8 +581,9 @@ function initApp() {
         </div>
       `;
 
+      const posterTrigger = card.querySelector(".poster-box");
       card.addEventListener("click", () => openCompareModal(movie));
-      card.addEventListener("keydown", e => {
+      posterTrigger.addEventListener("keydown", e => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           openCompareModal(movie);
@@ -765,10 +763,12 @@ function initApp() {
             <div class="theater-header">
               <div class="theater-title-group">
                 <span class="brand-badge brand-${item.brand}">${item.brand}</span>
-                <a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="theater-name-link" data-theater="${item.theater}" data-format="${item.format}" data-date="${dateStr}" aria-label="${item.theater} 예매 페이지 새 창으로 이동">
-                  <span>${item.theater}</span>
-                  <span class="theater-ext-icon" aria-hidden="true">&#8599;</span>
-                </a>
+                <h3 class="theater-name-heading">
+                  <a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="theater-name-link" data-theater="${item.theater}" data-format="${item.format}" data-date="${dateStr}" aria-label="${item.theater} 예매 페이지 새 창으로 이동">
+                    <span>${item.theater}</span>
+                    <span class="theater-ext-icon" aria-hidden="true">&#8599;</span>
+                  </a>
+                </h3>
                 <span class="format-badge">${item.format}</span>
               </div>
             </div>
